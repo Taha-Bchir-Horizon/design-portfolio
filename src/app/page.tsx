@@ -1,69 +1,77 @@
-import Image from "next/image";
+import { projects, faqs, blogPosts } from "@/data/portfolio";
+import { HeroFlipSection } from "@/components/HeroFlipSection";
+import { FeaturedProjectsStack } from "@/components/FeaturedProjectsStack";
+import { PillButton } from "@/components/PillButton";
+import { FaqAccordion } from "@/components/Accordions";
+import { BlogCard } from "@/components/BlogCard";
+import { ContactSection } from "@/components/ContactSection";
 
-export default function Home() {
+export default function HomePage() {
+  const featuredProjects = projects.filter((p) => p.featured);
+  const latestBlogs = blogPosts.slice(0, 2);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+      {/* Sections 1, 2, 3: Hero -> Services -> About Me with 3D Flipping Card */}
+      <HeroFlipSection />
+
+      {/* Section 4: Featured Projects (Sticky Stacking Cards) */}
+      <section className="mx-auto max-w-[1200px] px-6 py-20 md:px-10 lg:py-28">
+        <div className="max-w-[580px]">
+          <h2 className="type-h2 text-[var(--fg)]">FEATURED PROJECTS</h2>
+          <p className="type-body mt-4 text-[var(--muted)]">
+            A curated selection of branding, UI/UX, and web design projects built
+            to elevate user engagement and measurable business growth.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <FeaturedProjectsStack projects={featuredProjects} />
+
+        <div className="mt-14 flex justify-center">
+          <PillButton href="/projects">BROWSE ALL PROJECTS</PillButton>
         </div>
-      </main>
+      </section>
+
+      {/* Section 5: FAQ */}
+      <section className="mx-auto max-w-[1200px] px-6 py-20 md:px-10 lg:py-28">
+        <div className="grid gap-12 lg:grid-cols-[1fr_600px]">
+          <div>
+            <h2 className="type-h2 text-[var(--fg)]">
+              FREQUENTLY ASKED QUESTIONS
+            </h2>
+            <p className="type-body mt-4 max-w-[420px] text-[var(--muted)]">
+              Answers to common questions about my design process, timelines,
+              and how we can kick off your next project.
+            </p>
+          </div>
+
+          <FaqAccordion items={faqs} />
+        </div>
+      </section>
+
+      {/* Section 7: Blog / Insights */}
+      <section className="mx-auto max-w-[1200px] px-6 py-20 md:px-10 lg:py-28">
+        <div className="max-w-[580px]">
+          <h2 className="type-h2 text-[var(--fg)]">DESIGN INSIGHTS &amp; IDEAS</h2>
+          <p className="type-body mt-4 text-[var(--muted)]">
+            Essays, tutorials, and practical perspectives on crafting better
+            digital products and brands.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-10 md:grid-cols-2">
+          {latestBlogs.map((post) => (
+            <BlogCard key={post.slug} post={post} />
+          ))}
+        </div>
+
+        <div className="mt-14 flex justify-center">
+          <PillButton href="/blogs">BROWSE ALL INSIGHTS</PillButton>
+        </div>
+      </section>
+
+      {/* Section 8: Contact */}
+      <ContactSection />
     </div>
   );
 }
